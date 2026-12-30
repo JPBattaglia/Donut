@@ -6,7 +6,7 @@
     <title>My Happy Donut - Contact</title>
     <meta name="description" content="Contact My Happy Donut for general questions, large orders, catering, lotto, billing, and more.">
 
-    <link rel="stylesheet" href="main.css?v=20261121h">
+    <link rel="stylesheet" href="main.css?v=20261229">
     <link rel="shortcut icon" href="PinkDonut.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,7 +67,7 @@
                 </p>
             </div>
 
-            <form class="contact-form" action="https://formspree.io/f/xwkavzbe" method="POST">
+            <form class="contact-form" id="contactForm" action="https://menu-made.com/api/client-form/happy-donut" method="POST">
                 <input type="text" id="fname" name="fname" placeholder="Full Name">
                 <input type="text" id="email_address" name="email_address" placeholder="Email">
 
@@ -82,7 +82,10 @@
 
                 <textarea id="message" name="message" placeholder="Write Something..."></textarea>
 
+                <div class="contact-trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+
                 <button type="submit" class="contact-submit">Submit</button>
+                <p class="contact-status" id="contactStatus" role="status"></p>
             </form>
         </div>
 
@@ -136,6 +139,35 @@
         made by &nbsp; <img src="MenuPink.png" alt="Made by Menu-Made" class="made-by-menu-img">
     </a></p>
 </footer>
+
+<script>
+  // Sends the message without leaving the page. What was typed stays put if sending fails.
+  (function () {
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('contactStatus');
+    const button = form.querySelector('button[type="submit"]');
+    const failed = "Your message couldn't be sent. Please try again in a few minutes, or call (415) 956-9189.";
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      button.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const result = await response.json().catch(function () { return {}; });
+        if (response.ok && result.ok) {
+          form.reset();
+          status.textContent = 'Thank you! Your message has been sent.';
+        } else {
+          status.textContent = result.error || failed;
+        }
+      } catch (err) {
+        status.textContent = failed;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  })();
+</script>
 
 </body>
 </html>

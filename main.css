@@ -1654,3 +1654,16 @@ img{
   text-align: center;
 }
 
+
+/* Contact form: sending status, and the box only robots see */
+.page-contact .contact-status {
+  margin:0;
+  min-height:1.5em;
+  text-align:center;
+  color:pink;
+}
+
+.page-contact .contact-trap {
+  position:absolute;
+  left:-9999px;
+}
